@@ -233,3 +233,41 @@ Los resultados obtenidos fueron:
 - **Prueba realizada:** Ejecuté `ventasDelDia(ventas, "2026-09-07")` y comprobé también el comportamiento de `ticketPromedio()` con un arreglo vacío.
 - **Causa:** Cuando no existen ventas, el contador es cero y no se debe realizar la división.
 - **Corrección:** Agregué una condición que verifica si el contador es mayor que cero. Si no hay ventas, la función devuelve `0` en lugar de `NaN`.
+
+
+## MiniReto 5 - Predicción de operaciones
+
+Antes de realizar las mediciones, analizo el código de las funciones y planteo las siguientes predicciones:
+
+- **totalVendido:** considero que por cada venta se realiza una operación contada. Si la cantidad de ventas aumenta 10 veces, espero que las operaciones también aumenten 10 veces.
+- **ventaMayor:** considero que se realizan dos operaciones contadas por cada venta. Si la cantidad de ventas aumenta 10 veces, espero que las operaciones también aumenten 10 veces.
+- **totalPorCiudad:** considero que se recorre una vez cada venta. Si la cantidad de ventas aumenta 10 veces, espero que las operaciones también aumenten 10 veces.
+- **primeraVenta:** espero que siempre realice una cantidad constante de operaciones, independientemente del tamaño del arreglo.
+
+Por lo tanto, predigo que las tres primeras funciones tendrán complejidad O(n), mientras que primeraVenta tendrá complejidad O(1).
+
+
+## Comparación de predicciones y resultados
+
+Después de ejecutar las mediciones con 100, 1.000, 10.000 y 100.000 ventas, comparo los resultados obtenidos con mis predicciones iniciales.
+
+| Función | Operaciones con 100 ventas | Operaciones con 1.000 ventas | Complejidad |
+|---|---:|---:|---|
+| totalVendido | 100 | 1.000 | O(n) |
+| ventaMayor | 200 | 2.000 | O(n) |
+| totalPorCiudad | 100 | 1.000 | O(n) |
+| primeraVenta | 1 | 1 | O(1) |
+
+**Análisis de los resultados:**
+
+- **totalVendido:** recorre todas las ventas y realiza una operación contada por cada una. Por eso, al multiplicar por 10 la cantidad de ventas, también se multiplican por 10 las operaciones. Su complejidad es O(n).
+
+- **ventaMayor:** también recorre todas las ventas, pero registra dos operaciones por cada una. Aunque realiza el doble de operaciones, el crecimiento sigue siendo proporcional a n. Su complejidad es O(n), porque las constantes se ignoran en Big O.
+
+- **totalPorCiudad:** recorre todas las ventas para acumular los valores por ciudad. Su complejidad es O(n).
+
+- **primeraVenta:** accede directamente a la primera posición del arreglo, sin recorrerlo. Siempre registra una operación, por lo que su complejidad es O(1).
+
+**Conclusión:**
+
+Los resultados coincidieron con mis predicciones. Compruebo que las funciones que recorren todas las ventas tienen complejidad O(n), mientras que acceder directamente a la primera posición tiene complejidad O(1). También entiendo que realizar el doble de operaciones no significa tener una complejidad diferente, porque Big O describe cómo crece el trabajo y no su cantidad exacta.
