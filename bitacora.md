@@ -136,3 +136,81 @@ Tomé las mismas tres ventas para observar cómo se acumulan las unidades.
 | 3 | 1 | 4 |
 
 **Explicación:** El acumulador comienza en cero y suma la cantidad de unidades de cada venta. Después de procesar los tres registros, el resultado es de 4 unidades.
+
+
+
+## MiniReto 3: Métodos, agrupaciones y rankings
+
+### 1. Versiones con métodos
+
+**totalVendidoM(ventas)**
+
+- ¿Qué recorro? Recorro todas las ventas del arreglo.
+- ¿Qué filtro? No filtro ningún registro porque necesito sumar todas las ventas.
+- ¿Qué transformo? Transformo cada venta en su valor monetario utilizando `map()`.
+- ¿Qué acumulo? Acumulo el valor de todas las ventas utilizando `reduce()`.
+
+**unidadesVendidasM(ventas)**
+
+- ¿Qué recorro? Recorro todas las ventas del arreglo.
+- ¿Qué filtro? No filtro ningún registro.
+- ¿Qué transformo? Extraigo la cantidad de unidades de cada venta utilizando `map()`.
+- ¿Qué acumulo? Acumulo todas las unidades vendidas utilizando `reduce()`.
+
+**ventasPorCiudadM(ventas, ciudad)**
+
+- ¿Qué recorro? Recorro todas las ventas del arreglo.
+- ¿Qué filtro? Filtro las ventas que pertenecen a la ciudad que estoy buscando utilizando `filter()`.
+- ¿Qué transformo? Transformo las ventas filtradas en sus respectivos valores monetarios utilizando `map()`.
+- ¿Qué acumulo? Acumulo el dinero vendido en esa ciudad utilizando `reduce()`.
+
+### 2. Agrupaciones
+
+**totalPorCiudad(ventas)**
+
+- ¿Qué recorro? Recorro todas las ventas del arreglo.
+- ¿Qué filtro? No filtro registros porque necesito incluir todas las ciudades.
+- ¿Qué transformo? Normalizo el nombre de cada ciudad utilizando `trim()` y `toLowerCase()` para evitar diferencias por espacios o mayúsculas.
+- ¿Qué acumulo? Acumulo el dinero generado por cada ciudad.
+- ¿Cómo agrupo? Utilizo un objeto como diccionario, donde cada ciudad es una propiedad y su valor representa el total vendido.
+
+**unidadesPorProducto(ventas)**
+
+- ¿Qué recorro? Recorro todas las ventas del arreglo.
+- ¿Qué filtro? No filtro ningún registro.
+- ¿Qué transformo? Identifico el producto de cada venta para utilizarlo como clave de agrupación.
+- ¿Qué acumulo? Acumulo las unidades vendidas de cada producto.
+- ¿Cómo agrupo? Utilizo un objeto como diccionario, donde cada producto es una propiedad y su valor representa las unidades vendidas.
+
+### 3. Ranking de productos
+
+**topProductosPorValor(ventas, k)**
+
+- ¿Qué recorro? Recorro todas las ventas del arreglo.
+- ¿Qué filtro? No filtro las ventas porque necesito calcular el dinero generado por todos los productos.
+- ¿Qué transformo? Agrupo los valores monetarios por producto y después convierto el objeto en un arreglo.
+- ¿Qué acumulo? Acumulo el dinero generado por cada producto.
+- ¿Cómo agrupo? Utilizo un objeto como diccionario para guardar el total de cada producto.
+- ¿Cómo ordeno? Utilizo `sort()` para ordenar los productos de mayor a menor según el dinero generado y `slice()` para obtener la cantidad de productos que necesito.
+
+### 4. Verificación y resultados
+
+Ejecuté el archivo `verificar.js` para comparar las versiones realizadas con ciclos y las versiones realizadas con métodos.
+
+Obtuve los siguientes resultados:
+
+- Total vendido: OK.
+- Unidades vendidas: OK.
+- Ventas por ciudad: OK.
+
+Con esto comprobé que las versiones con métodos producen los mismos resultados que las versiones con ciclos.
+
+También ejecuté `pruebas.js` para comprobar las agrupaciones, el top 3 de productos y los casos de arreglo completo, una sola venta y arreglo vacío.
+
+Los resultados obtenidos fueron:
+
+- Total vendido por ciudad: Medellín $356.000, Bogotá $276.000, Cali $185.000 y Pereira $168.000.
+- Unidades por producto: Origen Huila 500 g (7), Origen Nariño 250 g (6), Origen Sierra 500 g (5), Prensa francesa (2) y Molino manual (1).
+- Top 3 por valor: Origen Huila 500 g ($294.000), Origen Sierra 500 g ($225.000) y Prensa francesa ($190.000).
+
+**Decisión técnica:** Utilicé `slice()` antes de ordenar los productos para trabajar con una copia del arreglo y evitar modificar los datos originales de ventas.

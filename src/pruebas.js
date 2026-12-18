@@ -6,7 +6,10 @@ const {
     unidadesVendidas,
     ventaMayor,
     ticketPromedio,
-    ventasPorCiudad
+    ventasPorCiudad,
+    totalPorCiudad,
+    unidadesPorProducto,
+    topProductosPorValor
 } = require("./analitica");
 
 console.log("========== PRUEBAS CON TODAS LAS VENTAS ==========");
@@ -44,3 +47,14 @@ console.log("Unidades vendidas:", unidadesVendidas(ventasVacias));
 console.log("Venta mayor:", ventaMayor(ventasVacias));
 console.log("Ticket promedio:", ticketPromedio(ventasVacias));
 console.log("Ventas en Medellín:", ventasPorCiudad(ventasVacias, "Medellín"));
+
+console.log("\n========== AGRUPACIONES Y RANKINGS ==========");
+
+console.log("Total vendido por ciudad:");
+console.log(totalPorCiudad(ventas));
+
+console.log("Unidades por producto:");
+console.log(unidadesPorProducto(ventas));
+
+console.log("Top 3 productos por valor:");
+console.table(topProductosPorValor(ventas, 3));

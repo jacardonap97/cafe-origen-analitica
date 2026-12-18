@@ -71,11 +71,102 @@ function ventasPorCiudad(ventas, ciudad) {
     return total;
 }
 
+function totalVendidoM(ventas) {
+    let valores = ventas.map(valorVenta);
+
+    return valores.reduce((total, valor) => total + valor, 0);
+}
+
+function unidadesVendidasM(ventas) {
+    let cantidades = ventas.map(venta => venta.cantidad);
+
+    return cantidades.reduce((total, cantidad) => total + cantidad, 0);
+}
+
+function ventasPorCiudadM(ventas, ciudad) {
+    let ciudadBuscada = ciudad.trim().toLowerCase();
+
+    let ventasCiudad = ventas.filter(venta =>
+        venta.ciudad.trim().toLowerCase() === ciudadBuscada
+    );
+
+    let valores = ventasCiudad.map(valorVenta);
+
+    return valores.reduce((total, valor) => total + valor, 0);
+}
+
+function totalPorCiudad(ventas) {
+    let totales = {};
+
+    for (const venta of ventas) {
+        let ciudad = venta.ciudad.trim().toLowerCase();
+
+        if (totales[ciudad] === undefined) {
+            totales[ciudad] = 0;
+        }
+
+        totales[ciudad] = totales[ciudad] + valorVenta(venta);
+    }
+
+    return totales;
+}
+
+function unidadesPorProducto(ventas) {
+    let unidades = {};
+
+    for (const venta of ventas) {
+        let producto = venta.producto;
+
+        if (unidades[producto] === undefined) {
+            unidades[producto] = 0;
+        }
+
+        unidades[producto] = unidades[producto] + venta.cantidad;
+    }
+
+    return unidades;
+}
+
+function topProductosPorValor(ventas, k) {
+    let valoresPorProducto = {};
+
+    for (const venta of ventas) {
+        let producto = venta.producto;
+
+        if (valoresPorProducto[producto] === undefined) {
+            valoresPorProducto[producto] = 0;
+        }
+
+        valoresPorProducto[producto] = valoresPorProducto[producto] + valorVenta(venta);
+    }
+
+    let productos = [];
+
+    for (const producto in valoresPorProducto) {
+        productos.push({
+            producto: producto,
+            total: valoresPorProducto[producto]
+        });
+    }
+
+    let productosOrdenados = productos.slice();
+
+    productosOrdenados.sort((a, b) => b.total - a.total);
+
+    return productosOrdenados.slice(0, k);
+}
+
 module.exports = {
     valorVenta,
     totalVendido,
     unidadesVendidas,
     ventaMayor,
     ticketPromedio,
-    ventasPorCiudad
+    ventasPorCiudad,
+    totalVendidoM,
+    unidadesVendidasM,
+    ventasPorCiudadM,
+    totalPorCiudad,
+    unidadesPorProducto,
+    topProductosPorValor
 };
