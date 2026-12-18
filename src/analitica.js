@@ -71,6 +71,41 @@ function ventasPorCiudad(ventas, ciudad) {
     return total;
 }
 
+function totalCiudadCadena(ventas, ciudad) {
+    let ciudadBuscada = ciudad.trim().toLowerCase();
+
+    let ciudadesNormalizadas = ventas.map(venta =>
+        venta.ciudad.trim().toLowerCase()
+    );
+
+    let ventasFiltradas = ventas.filter((venta, indice) =>
+        ciudadesNormalizadas[indice] === ciudadBuscada
+    );
+
+    let valores = ventasFiltradas.map(valorVenta);
+
+    let total = valores.reduce((acumulado, valor) =>
+        acumulado + valor, 0
+    );
+
+    return total;
+}
+
+function totalCiudadUnaPasada(ventas, ciudad) {
+    let ciudadBuscada = ciudad.trim().toLowerCase();
+    let total = 0;
+
+    for (const venta of ventas) {
+        let ciudadVenta = venta.ciudad.trim().toLowerCase();
+
+        if (ciudadVenta === ciudadBuscada) {
+            total = total + valorVenta(venta);
+        }
+    }
+
+    return total;
+}
+
 function totalVendidoM(ventas) {
     let valores = ventas.map(valorVenta);
 
@@ -185,5 +220,7 @@ module.exports = {
     totalPorCiudad,
     unidadesPorProducto,
     topProductosPorValor,
-    ventasDelDia
+    ventasDelDia,
+    totalCiudadCadena,
+    totalCiudadUnaPasada
 };

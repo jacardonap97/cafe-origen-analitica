@@ -347,3 +347,70 @@ Esto sucede porque el sistema compara las ventas entre sí para identificar qué
 En nuestras pruebas, con 100.000 ventas el reporte tardó aproximadamente 38 segundos. Para un millón de ventas estimamos que podría tardar alrededor de 64 minutos.
 
 Por esta razón, recomiendo mejorar la forma en que el sistema identifica a los clientes recurrentes antes de utilizarlo con historiales grandes. Así podremos obtener los resultados en menos tiempo y ofrecer una herramienta más eficiente para la gerente.
+
+
+## MiniReto 7 - Comparación de complejidad espacial
+
+### Comparación de las funciones por ciudad
+
+Probé ambas funciones con 10.000 ventas y obtuve el mismo resultado: 474867000.
+
+La versión encadenada utiliza cuatro etapas: map, filter, map y reduce. Crea tres arreglos intermedios durante el proceso.
+
+La versión de una pasada utiliza un solo ciclo for y no crea arreglos intermedios.
+
+| Característica | Cadena | Una pasada |
+|---|---|---|
+| Etapas de procesamiento | 4 | 1 |
+| Arreglos nuevos | 3 | 0 |
+| Complejidad temporal | O(n) | O(n) |
+| Complejidad espacial | O(n) | O(1) |
+
+Aunque la primera versión realiza cuatro etapas de procesamiento, ambas tienen complejidad temporal O(n). Esto se debe a que en Big O se eliminan las constantes. Por ejemplo, O(4n) se simplifica a O(n).
+
+La principal diferencia está en el uso de memoria: la versión encadenada necesita arreglos adicionales, mientras que la versión de una pasada utiliza solamente variables.
+
+### Complejidad espacial de las funciones del motor
+
+Identifiqué que las funciones que utilizan acumuladores y variables individuales tienen complejidad espacial O(1), porque no necesitan crear estructuras adicionales que crezcan con los datos.
+
+Por otro lado, las funciones que utilizan map y filter pueden crear arreglos adicionales, por lo que su complejidad espacial es O(n).
+
+También identifiqué dos casos importantes:
+
+- totalPorCiudad utiliza un objeto para almacenar los acumulados de cada ciudad. Su complejidad espacial depende de la cantidad de ciudades diferentes.
+- topProductosPorValor utiliza un objeto y varios arreglos para agrupar y ordenar los productos. Su complejidad espacial depende de la cantidad de productos diferentes.
+
+En ambos casos, si la cantidad de ciudades o productos crece proporcionalmente al número de ventas, el espacio adicional puede expresarse como O(n).
+
+### Clasificación individual de las funciones
+
+| Función | Complejidad espacial | Justificación |
+|---|---|---|
+| valorVenta | O(1) | Realiza un cálculo sin crear estructuras adicionales. |
+| totalVendido | O(1) | Utiliza un acumulador. |
+| unidadesVendidas | O(1) | Utiliza un acumulador. |
+| ventaMayor | O(1) | Conserva únicamente la venta mayor y su valor. |
+| ticketPromedio | O(1) | Utiliza acumuladores y un contador. |
+| ventasPorCiudad | O(1) | Recorre las ventas sin crear arreglos. |
+| totalVendidoM | O(n) | map crea un arreglo nuevo. |
+| unidadesVendidasM | O(n) | map crea un arreglo nuevo. |
+| ventasPorCiudadM | O(n) | filter y map crean arreglos nuevos. |
+| totalPorCiudad | O(d) | Crea un objeto con los totales por ciudad. |
+| ventasDelDia | O(n) | filter crea un arreglo con las ventas del día. |
+| unidadesPorProducto | O(p) | Crea un objeto con los acumulados por producto. |
+| topProductosPorValor | O(p) | Crea un objeto y arreglos para agrupar y ordenar productos. |
+| totalCiudadCadena | O(n) | Crea tres arreglos intermedios. |
+| totalCiudadUnaPasada | O(1) | Utiliza variables acumuladoras sin crear arreglos. |
+
+Donde n representa la cantidad de ventas, d la cantidad de ciudades diferentes y p la cantidad de productos diferentes.
+
+### Decisión final
+
+Decidí conservar ambas implementaciones para poder comparar sus resultados y complejidad.
+
+Sin embargo, recomiendo utilizar totalCiudadUnaPasada() en el motor del marketplace, porque obtiene el mismo resultado sin crear arreglos intermedios.
+
+Aunque la versión encadenada es fácil de leer, la versión de una pasada consume menos memoria adicional. Esta diferencia es importante porque la plataforma funcionará en un servidor con memoria limitada.
+
+Por lo tanto, priorizo la eficiencia espacial y elijo la versión de una pasada para el motor.
