@@ -271,3 +271,79 @@ Después de ejecutar las mediciones con 100, 1.000, 10.000 y 100.000 ventas, com
 **Conclusión:**
 
 Los resultados coincidieron con mis predicciones. Compruebo que las funciones que recorren todas las ventas tienen complejidad O(n), mientras que acceder directamente a la primera posición tiene complejidad O(1). También entiendo que realizar el doble de operaciones no significa tener una complejidad diferente, porque Big O describe cómo crece el trabajo y no su cantidad exacta.
+
+
+## MiniReto 6 - Traza de clientes recurrentes
+
+Para analizar la función utilicé un arreglo de cinco ventas con los clientes C01, C02, C01, C03 y C02.
+
+La función realizó las siguientes comparaciones:
+
+- Primera venta: 4 comparaciones.
+- Segunda venta: 3 comparaciones.
+- Tercera venta: 2 comparaciones.
+- Cuarta venta: 1 comparación.
+- Quinta venta: 0 comparaciones.
+
+En total realizó 10 comparaciones.
+
+Al analizar el comportamiento, identifico que la cantidad de comparaciones sigue este patrón:
+
+4 + 3 + 2 + 1 = 10.
+
+Generalizando, para n ventas la cantidad de comparaciones es n(n-1)/2. Por lo tanto, la complejidad de los ciclos anidados es O(n²).
+
+
+## Medición del tiempo de ejecución
+
+Realicé mediciones con diferentes cantidades de ventas utilizando console.time() y console.timeEnd().
+
+| Ventas | Tiempo de ejecución |
+|---:|---:|
+| 1.000 | 4,941 ms |
+| 2.000 | 12,261 ms |
+| 4.000 | 42,315 ms |
+| 8.000 | 186,091 ms |
+| 16.000 | 805,009 ms |
+
+Al comparar los resultados, observo que cuando duplico la cantidad de ventas, el tiempo de ejecución tiende a multiplicarse aproximadamente por cuatro.
+
+Esto coincide con el comportamiento de una función O(n²), porque los ciclos anidados realizan cada vez más comparaciones a medida que aumenta el número de ventas.
+
+Las pequeñas diferencias entre los tiempos son normales porque la medición depende de las condiciones de ejecución del computador.
+
+### Comprobación de las estimaciones
+
+Ejecuté la función con 100.000 ventas y obtuve un tiempo real de 38,427 segundos.
+
+Mi estimación inicial era de 31,45 segundos. La diferencia fue de aproximadamente 6,98 segundos.
+
+Utilizando ahora el tiempo real como referencia, proyecto el comportamiento para un millón de ventas:
+
+38,427 × 100 = 3.842,7 segundos.
+
+Esto equivale aproximadamente a 64 minutos.
+
+Decidí no ejecutar la prueba con un millón de ventas porque el tiempo estimado supera los dos minutos. La proyección permite comprender que la función puede tardar demasiado cuando trabaja con historiales grandes.
+
+## Costo oculto de includes()
+
+Identifiqué que la función también utiliza includes() para comprobar si un cliente ya fue agregado al arreglo de recurrentes.
+
+Esta operación busca un elemento dentro de un arreglo y puede recorrer sus posiciones hasta encontrarlo.
+
+El problema es que includes() se encuentra dentro de los ciclos anidados. Por eso, además de las comparaciones entre ventas, se realizan búsquedas adicionales.
+
+En el peor caso, estas búsquedas pueden agregar otro factor de crecimiento y elevar la complejidad teórica hasta O(n³).
+
+Esto demuestra que no solamente debo observar cuántos ciclos tiene una función, sino también analizar las operaciones que se encuentran dentro de ellos.
+
+## Conclusión para la gerente
+
+El reporte de clientes recurrentes funciona correctamente, pero tarda cada vez más cuando aumenta la cantidad de ventas.
+
+Esto sucede porque el sistema compara las ventas entre sí para identificar qué clientes han comprado más de una vez. Cuando hay muchos registros, la cantidad de comparaciones crece considerablemente.
+
+En nuestras pruebas, con 100.000 ventas el reporte tardó aproximadamente 38 segundos. Para un millón de ventas estimamos que podría tardar alrededor de 64 minutos.
+
+Por esta razón, recomiendo mejorar la forma en que el sistema identifica a los clientes recurrentes antes de utilizarlo con historiales grandes. Así podremos obtener los resultados en menos tiempo y ofrecer una herramienta más eficiente para la gerente.
