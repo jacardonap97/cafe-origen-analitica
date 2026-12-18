@@ -1,4 +1,4 @@
-const ventas = require("./datos");
+const ventas = require("./datos.js");
 
 const {
     totalVendido,
@@ -7,7 +7,7 @@ const {
     totalVendidoM,
     unidadesVendidasM,
     ventasPorCiudadM
-} = require("./analitica");
+} = require("./analitica.js");
 
 // Comparar total vendido
 let totalCiclos = totalVendido(ventas);

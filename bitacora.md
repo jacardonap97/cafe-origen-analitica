@@ -214,3 +214,22 @@ Los resultados obtenidos fueron:
 - Top 3 por valor: Origen Huila 500 g ($294.000), Origen Sierra 500 g ($225.000) y Prensa francesa ($190.000).
 
 **Decisión técnica:** Utilicé `slice()` antes de ordenar los productos para trabajar con una copia del arreglo y evitar modificar los datos originales de ventas.
+
+
+### Error 1: Bogotá aparecía duplicada
+
+- **Síntoma:** En el reporte preliminar, Bogotá aparecía más de una vez en las ventas por ciudad.
+- **Entrada que lo produce:** Registros con nombres como `"Bogotá"`, `" bogotá "` y `"BOGOTÁ"`.
+- **Hipótesis:** Supuse que el problema podía estar en las diferencias de espacios y mayúsculas en los nombres de las ciudades.
+- **Prueba realizada:** Creé tres registros de prueba con distintas formas de escribir Bogotá y ejecuté `totalPorCiudad()`.
+- **Causa:** Los nombres de las ciudades pueden almacenarse como cadenas diferentes cuando no se normalizan.
+- **Corrección:** Utilicé `trim()` y `toLowerCase()` para normalizar los nombres antes de agruparlos. La prueba devolvió una sola propiedad: `bogotá: 104000`.
+
+### Error 2: El ticket promedio mostraba NaN
+
+- **Síntoma:** Al consultar un día sin ventas, el ticket promedio podía mostrar `NaN`.
+- **Entrada que lo produce:** Consultar el día `"2026-09-07"`, que no tiene registros de ventas.
+- **Hipótesis:** Supuse que el problema podía estar en una división entre cero al calcular el promedio.
+- **Prueba realizada:** Ejecuté `ventasDelDia(ventas, "2026-09-07")` y comprobé también el comportamiento de `ticketPromedio()` con un arreglo vacío.
+- **Causa:** Cuando no existen ventas, el contador es cero y no se debe realizar la división.
+- **Corrección:** Agregué una condición que verifica si el contador es mayor que cero. Si no hay ventas, la función devuelve `0` en lugar de `NaN`.

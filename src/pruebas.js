@@ -1,4 +1,4 @@
-const ventas = require("./datos");
+const ventas = require("./datos.js");
 
 const {
     valorVenta,
@@ -10,7 +10,7 @@ const {
     totalPorCiudad,
     unidadesPorProducto,
     topProductosPorValor
-} = require("./analitica");
+} = require("./analitica.js");
 
 console.log("========== PRUEBAS CON TODAS LAS VENTAS ==========");
 
@@ -58,3 +58,22 @@ console.log(unidadesPorProducto(ventas));
 
 console.log("Top 3 productos por valor:");
 console.table(topProductosPorValor(ventas, 3));
+
+// Prueba de ciudades con nombres diferentes
+const ventasBogota = [
+    { ciudad: "Bogotá", cantidad: 1, precio: 26000 },
+    { ciudad: " bogotá ", cantidad: 2, precio: 26000 },
+    { ciudad: "BOGOTÁ", cantidad: 1, precio: 26000 }
+];
+
+console.log("\nPRUEBA DE BOGOTÁ DUPLICADA");
+console.log(totalPorCiudad(ventasBogota));
+
+
+const { ventasDelDia } = require("./analitica.js");
+
+console.log("\nPRUEBA DE DÍA SIN VENTAS");
+
+let diaSinVentas = ventasDelDia(ventas, "2026-09-07");
+
+console.log(diaSinVentas);

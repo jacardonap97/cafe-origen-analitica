@@ -111,6 +111,22 @@ function totalPorCiudad(ventas) {
     return totales;
 }
 
+function ventasDelDia(ventas, fecha) {
+    let ventasFecha = ventas.filter(venta => venta.fecha === fecha);
+
+    let total = totalVendido(ventasFecha);
+    let unidades = unidadesVendidas(ventasFecha);
+    let promedio = ticketPromedio(ventasFecha);
+
+    return {
+        fecha: fecha,
+        cantidadVentas: ventasFecha.length,
+        total: total,
+        unidades: unidades,
+        ticketPromedio: promedio
+    };
+}
+
 function unidadesPorProducto(ventas) {
     let unidades = {};
 
@@ -168,5 +184,6 @@ module.exports = {
     ventasPorCiudadM,
     totalPorCiudad,
     unidadesPorProducto,
-    topProductosPorValor
+    topProductosPorValor,
+    ventasDelDia
 };
