@@ -635,3 +635,80 @@ En este minirreto se implementaron dos técnicas de optimización: ventana desli
 Se compararon las soluciones optimizadas con métodos de fuerza bruta, se verificó que los resultados fueran equivalentes y se midió su rendimiento.
 
 Estas técnicas permiten resolver problemas de análisis de ventas y búsqueda de productos utilizando menos operaciones y aprovechando mejor los datos.
+
+# Cierre de la actividad — Lanzamiento v1.0
+
+## MiniReto 12 — Integración del reporte final
+
+### 1. Actualización del reporte
+
+Se actualizó `src/reporte.js` para integrar los análisis desarrollados durante los minirretos anteriores.
+
+El reporte final incluye:
+
+- Resumen general de ventas.
+- Ventas por ciudad.
+- Unidades por producto.
+- Top 3 productos por valor.
+- Clientes recurrentes.
+- Producto estrella por ciudad.
+- Combo de regalo.
+- Cliente para cupón.
+- Mejor semana de ventas.
+- Resumen de ventas por día.
+
+También se incorporó `process.argv` para permitir que el usuario indique la cantidad de ventas que desea generar.
+
+Cuando no se indica una cantidad, el programa utiliza los datos originales.
+
+### 2. Pruebas del reporte
+
+Se ejecutaron los siguientes comandos:
+
+```bash
+node --check src/optimizadas.js
+node --check src/reporte.js
+node src/reporte.js
+node src/reporte.js 10000
+node src/reporte.js 100000
+```
+
+Todos los comandos se ejecutaron correctamente.
+
+También se verificó el comportamiento de una fecha sin ventas, obteniendo cero ventas y un ticket promedio de cero, sin producir `NaN`.
+
+### 3. Medición del rendimiento
+
+Se compararon las versiones v0.1 y v1.0 con 10.000 y 100.000 ventas.
+
+Se realizaron cinco mediciones por versión, alternando el orden de ejecución y utilizando la mediana.
+
+| Cantidad de ventas | v0.1 | v1.0 |
+|---:|---:|---:|
+| 10.000 | 5,340 ms | 8,935 ms |
+| 100.000 | 42,783 ms | 102,940 ms |
+
+La versión v1.0 realiza más operaciones porque incluye nuevos análisis. Por eso su tiempo total es mayor.
+
+Los resultados y las complejidades de los algoritmos se documentaron en `RENDIMIENTO.md`.
+
+### 4. Documentación
+
+Se actualizó el README para explicar:
+
+- El objetivo del proyecto.
+- Las funcionalidades disponibles.
+- Los requisitos para ejecutarlo.
+- Los comandos de ejecución.
+- La estructura de archivos.
+- Las técnicas utilizadas.
+
+También se actualizó el informe de rendimiento para incluir la comparación entre las dos versiones y las complejidades de los algoritmos incorporados.
+
+### 5. Conclusión final
+
+Con este minirreto se integraron los diferentes análisis desarrollados durante la actividad en un solo reporte.
+
+El proyecto permitió aplicar conceptos de JavaScript y análisis de algoritmos, comparar diferentes soluciones y observar cómo cambia el rendimiento cuando aumenta la cantidad de datos.
+
+La versión 1.0 queda preparada para analizar tanto los datos originales como conjuntos de ventas generados para realizar pruebas.

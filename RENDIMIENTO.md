@@ -1,4 +1,4 @@
-# Informe de rendimiento — Café Origen v0.2
+# Informe de rendimiento — Café Origen v1.0
 
 ## 1. Revisión de las funciones
 
@@ -126,3 +126,69 @@ Los tiempos corresponden a una ejecución y pueden variar según el equipo y las
 Set y Map reducen considerablemente el tiempo de búsqueda de clientes recurrentes. Ambas estructuras permiten resolver el problema en tiempo promedio lineal, a cambio de utilizar memoria adicional.
 
 En las pruebas, Set obtuvo un mejor tiempo con 10.000 ventas, mientras que Map fue más rápido con 100.000. Una sola medición no permite afirmar que una estructura sea siempre superior a la otra.
+
+## 5. Comparación final: versión v0.1 y versión v1.0
+
+En la versión v0.1 el sistema permitía consultar los indicadores básicos de las ventas. En la versión v1.0 se incorporaron nuevos análisis para conocer mejor el comportamiento de los clientes, los productos y las ventas.
+
+Para comparar ambas versiones se generaron conjuntos de 10.000 y 100.000 ventas. Se utilizó el mismo conjunto de datos para las dos versiones en cada prueba.
+
+Se realizó un calentamiento inicial y después cinco mediciones, alternando el orden de ejecución. Para comparar los resultados se utilizó la mediana de los tiempos obtenidos.
+
+### Mediciones
+
+| Cantidad de ventas | Reporte v0.1 | Reporte v1.0 |
+|---:|---:|---:|
+| 10.000 | 5,340 ms | 8,935 ms |
+| 100.000 | 42,783 ms | 102,940 ms |
+
+Los tiempos corresponden a una ejecución en el equipo utilizado y pueden variar dependiendo del computador y de las condiciones de ejecución.
+
+### Interpretación de los resultados
+
+La versión v1.0 tarda más porque realiza todas las operaciones del reporte anterior y además incorpora cinco análisis adicionales:
+
+- Clientes recurrentes.
+- Producto estrella por ciudad.
+- Cliente único para cupón.
+- Combo de regalo.
+- Mejor semana de ventas.
+
+Por esta razón, el tiempo total aumenta. Esto no significa que las nuevas técnicas sean menos eficientes, sino que el programa realiza más trabajo y entrega más información.
+
+La comparación permite observar el costo de ampliar las funcionalidades del sistema al trabajar con conjuntos de datos más grandes.
+
+### Complejidad de los algoritmos incorporados
+
+| Función o algoritmo | Complejidad temporal | Complejidad espacial | Explicación |
+|---|---|---|---|
+| `clientesRecurrentesSet` | O(n) promedio | O(c) | Recorre las ventas y utiliza un Set para identificar clientes repetidos. |
+| `comprasPorCliente` | O(n) promedio | O(c) | Cuenta las compras de cada cliente utilizando un Map. |
+| `clientesRecurrentesMap` | O(n) promedio | O(c) | Utiliza el Map de compras para encontrar clientes con más de una compra. |
+| `buscarComboBruta` | O(p²) | O(1) | Compara las posibles parejas de productos. |
+| `buscarComboMap` | O(p) promedio | O(p) | Utiliza un Map para buscar el precio complementario. |
+| `productoEstrellaPorCiudad` | O(n) promedio | O(c × p) | Agrupa las ventas por ciudad y producto utilizando Maps. |
+| `primerClienteUnico` | O(n) promedio | O(c) | Cuenta las compras de cada cliente y después busca el primero que aparece una sola vez. |
+| `mejorSemanaBruta` | O(d × k) | O(1) | Calcula nuevamente la suma de cada grupo de días. |
+| `mejorSemana` | O(d) | O(1) | Utiliza una ventana deslizante para reutilizar la suma anterior. |
+| `parMasCercano` | O(p log p) | O(p) | Ordena una copia del catálogo y utiliza dos punteros para buscar la mejor combinación. |
+
+En esta tabla:
+
+- `n` representa la cantidad de ventas.
+- `c` representa la cantidad de clientes diferentes.
+- `p` representa la cantidad de productos.
+- `d` representa la cantidad de días.
+- `k` representa la cantidad de días que debe tener la ventana.
+
+Las complejidades de Set y Map corresponden a sus operaciones promedio de consulta e inserción.
+
+### Conclusión final
+
+Durante el desarrollo de Café Origen se pasó de un sistema de análisis básico a un reporte que incorpora diferentes técnicas para procesar información.
+
+Las pruebas permitieron comprobar que las estructuras Set y Map facilitan la búsqueda de clientes, mientras que la ventana deslizante y los dos punteros reducen operaciones innecesarias en problemas específicos.
+
+También se comprobó que mejorar un algoritmo no significa necesariamente que el reporte completo tarde menos, especialmente cuando se agregan nuevas funcionalidades.
+
+La versión 1.0 reúne los análisis desarrollados durante la actividad y permite ejecutarlos con los datos originales o con conjuntos de ventas generados para probar su comportamiento.

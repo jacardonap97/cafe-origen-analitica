@@ -277,5 +277,6 @@ module.exports = {
     primerClienteUnico,
     mejorSemanaBruta,
     mejorSemana,
-    parMasCercano
+    parMasCercano,
+    ventasDiarias
 };
