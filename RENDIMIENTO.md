@@ -98,3 +98,31 @@ Por ejemplo, se podría recorrer la lista de ventas una sola vez e ir guardando 
 De esta manera se evitarían tantas comparaciones y la función podría trabajar mucho más rápido cuando tenga una cantidad grande de ventas.
 
 Por ahora solamente dejo planteada esta mejora, ya que en esta actividad el objetivo es analizar el rendimiento y proponer una solución, no cambiar todavía la función.
+
+
+
+## MiniReto 9 — Comparación de clientes recurrentes
+
+### Mediciones
+
+| Cantidad de ventas | Algoritmo original | Set | Map |
+|---:|---:|---:|---:|
+| 1.000 | 22.135 ms | 1.394 ms | 1.306 ms |
+| 10.000 | 1.037,199 ms | 2.930 ms | 9.079 ms |
+| 100.000 | No medida | 92.435 ms | 51.067 ms |
+
+Los tiempos corresponden a una ejecución y pueden variar según el equipo y las condiciones de ejecución.
+
+### Comparación de complejidad
+
+| Versión | Tiempo promedio | Memoria adicional |
+|---|---|---|
+| Original | Hasta O(n³) en el peor caso | Hasta O(n) |
+| Set | O(n) | O(n) |
+| Map | O(n) | O(n) |
+
+### Conclusión
+
+Set y Map reducen considerablemente el tiempo de búsqueda de clientes recurrentes. Ambas estructuras permiten resolver el problema en tiempo promedio lineal, a cambio de utilizar memoria adicional.
+
+En las pruebas, Set obtuvo un mejor tiempo con 10.000 ventas, mientras que Map fue más rápido con 100.000. Una sola medición no permite afirmar que una estructura sea siempre superior a la otra.

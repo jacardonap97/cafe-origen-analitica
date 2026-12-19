@@ -425,3 +425,26 @@ El informe está bien organizado y se entiende qué hace cada función. Se recom
 **Respuesta:**
 
 Estoy de acuerdo con la observación. Por eso, en el informe señalé que `clientesRecurrentes` es la función que necesita mejorar primero. También aclaré que los tiempos calculados para un millón de ventas son aproximados y pueden variar dependiendo del computador y de los datos utilizados.
+
+
+
+## MiniReto 9 — Optimización de clientes recurrentes
+
+### Método de trabajo en 6 pasos
+
+1. **Entender el problema:** hay que encontrar los clientes que realizaron más de una compra.
+2. **Revisar ejemplos y casos:** probé los datos del Día 1 y 5.000 ventas generadas.
+3. **Identificar la solución original:** el algoritmo comparaba las ventas entre sí y utilizaba `includes` para evitar clientes repetidos. En el peor caso, su complejidad puede llegar a O(n³).
+4. **Buscar una mejora:** se utilizo `Set` para registrar clientes vistos y `Map` para contar las compras de cada cliente.
+5. **Implementar:** se creo `src/optimizadas.js` con las funciones `clientesRecurrentesSet`, `comprasPorCliente` y `clientesRecurrentesMap`.
+6. **Probar y medir:** comparé los resultados de las tres versiones y medimos sus tiempos con 1.000, 10.000 y 100.000 ventas.
+
+### Resultados y aprendizaje
+
+Las tres versiones encontraron los mismos clientes recurrentes tanto en los datos del Día 1 como en las 5.000 ventas generadas.
+
+Las versiones con Set y Map tienen un tiempo promedio O(n), mientras que el algoritmo original puede llegar a O(n³) en el peor caso.
+
+La optimización utiliza memoria adicional O(n), porque Set y Map almacenan información de los clientes. Este es un intercambio conveniente: usamos más memoria para reducir considerablemente el tiempo de ejecución.
+
+No siempre gana la misma estructura: en las mediciones Set fue más rápido con 10.000 ventas y Map con 100.000. Por eso, no concluimos que una sea siempre más rápida.
