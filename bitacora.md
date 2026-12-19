@@ -448,3 +448,43 @@ Las versiones con Set y Map tienen un tiempo promedio O(n), mientras que el algo
 La optimización utiliza memoria adicional O(n), porque Set y Map almacenan información de los clientes. Este es un intercambio conveniente: usamos más memoria para reducir considerablemente el tiempo de ejecución.
 
 No siempre gana la misma estructura: en las mediciones Set fue más rápido con 10.000 ventas y Map con 100.000. Por eso, no concluimos que una sea siempre más rápida.
+
+
+
+## MiniReto 10 — Catálogo inteligente
+
+### Problemas resueltos
+
+1. Búsqueda de dos productos que sumen un presupuesto.
+2. Identificación del producto estrella por ciudad.
+3. Búsqueda del primer cliente que realizó una sola compra.
+
+### Soluciones implementadas
+
+- `buscarComboBruta`: compara los productos mediante dos ciclos.
+- `buscarComboMap`: utiliza un Map para encontrar el precio complementario.
+- `productoEstrellaPorCiudad`: agrupa las ventas por ciudad y cuenta las unidades de cada producto.
+- `primerClienteUnico`: cuenta las compras por cliente y luego busca el primero que aparece una sola vez.
+
+### Pruebas realizadas
+
+- Presupuesto de $87.000: encontró una combinación exacta.
+- Presupuesto de $61.000: encontró una combinación exacta.
+- Presupuesto de $84.000: devolvió null.
+- Producto estrella: identificó el producto más vendido en cada ciudad.
+- Ciudades con diferencias de mayúsculas y minúsculas: Medellín quedó agrupada correctamente.
+- Primer cliente único: devolvió C04.
+- Sin clientes únicos: devolvió null.
+
+### Complejidad
+
+| Función | Tiempo | Memoria adicional |
+|---|---|---|
+| buscarComboBruta | O(n²) | O(1) |
+| buscarComboMap | O(n) promedio | O(n) |
+| productoEstrellaPorCiudad | O(n) promedio | O(n) |
+| primerClienteUnico | O(n) | O(c) |
+
+### Aprendizaje
+
+El uso de Map permite buscar información y contar elementos de manera más eficiente. También aprendí que es importante normalizar los datos para evitar que diferencias de escritura generen resultados duplicados.
