@@ -414,3 +414,14 @@ Sin embargo, recomiendo utilizar totalCiudadUnaPasada() en el motor del marketpl
 Aunque la versión encadenada es fácil de leer, la versión de una pasada consume menos memoria adicional. Esta diferencia es importante porque la plataforma funcionará en un servidor con memoria limitada.
 
 Por lo tanto, priorizo la eficiencia espacial y elijo la versión de una pasada para el motor.
+
+
+### Revisión del informe de rendimiento
+
+**Observación recibida:**
+
+El informe está bien organizado y se entiende qué hace cada función. Se recomienda revisar la función `clientesRecurrentes`, porque es la que más tarda y puede presentar problemas cuando aumenta la cantidad de ventas. También se debe tener en cuenta que los tiempos de la proyección son aproximados.
+
+**Respuesta:**
+
+Estoy de acuerdo con la observación. Por eso, en el informe señalé que `clientesRecurrentes` es la función que necesita mejorar primero. También aclaré que los tiempos calculados para un millón de ventas son aproximados y pueden variar dependiendo del computador y de los datos utilizados.
