@@ -488,3 +488,150 @@ No siempre gana la misma estructura: en las mediciones Set fue más rápido con 
 ### Aprendizaje
 
 El uso de Map permite buscar información y contar elementos de manera más eficiente. También aprendí que es importante normalizar los datos para evitar que diferencias de escritura generen resultados duplicados.
+
+
+
+
+## MiniReto 11 — Ventana deslizante y dos punteros
+
+### 1. Problema de la mejor semana de ventas
+
+La gerente necesita identificar qué grupo de 7 días consecutivos tuvo las mayores ventas.
+
+Para resolverlo se implementaron dos funciones:
+
+- `mejorSemanaBruta(dias, k)`: utiliza fuerza bruta. Recorre cada posible semana y vuelve a sumar todos sus días.
+- `mejorSemana(dias, k)`: utiliza ventana deslizante. Calcula la primera semana y después actualiza la suma restando el día que sale y agregando el día que entra.
+
+Se utilizaron los siguientes datos de ventas diarias, expresados en miles de pesos:
+
+```javascript
+[
+    320, 410, 280, 390, 510, 620, 700,
+    300, 290, 450, 480, 530, 610, 680,
+    350, 330, 420, 470, 560, 640, 710,
+    380, 360, 440, 500, 590, 650, 720,
+    400, 370
+]
+```
+
+#### Resultados con los 30 días
+
+| Método | Día de inicio | Total |
+|---|---:|---:|
+| Fuerza bruta | 24 | 3.670 |
+| Ventana deslizante | 24 | 3.670 |
+
+Ambos métodos encontraron la misma semana: desde el día 24 hasta el día 30, con ventas totales de $3.670.000.
+
+#### Primeros desplazamientos de la ventana
+
+Para una ventana de 7 días:
+
+| Ventana | Días incluidos | Total (miles) |
+|---|---|---:|
+| Inicial | 1 al 7 | 3.230 |
+| Desplazamiento 1 | 2 al 8 | 3.210 |
+| Desplazamiento 2 | 3 al 9 | 3.020 |
+| Desplazamiento 3 | 4 al 10 | 2.940 |
+
+En cada desplazamiento se resta el primer día de la ventana anterior y se suma el nuevo día que entra.
+
+#### Prueba de rendimiento con 100.000 días
+
+Se generaron 100.000 valores aleatorios y se comparó el tiempo de ejecución de ambas funciones.
+
+| Método | Tiempo |
+|---|---:|
+| Fuerza bruta | 6.681 ms |
+| Ventana deslizante | 5.882 ms |
+
+Ambas funciones encontraron el mismo resultado en esta prueba: total de 6.505, comenzando en el día 89.298.
+
+La ventana deslizante fue más rápida en esta ejecución.
+
+#### Complejidad
+
+- `mejorSemanaBruta`: O(n * k), porque vuelve a sumar los k días para cada ventana.
+- `mejorSemana`: O(n), porque cada día se agrega y se retira una sola vez.
+- Memoria adicional de ambas funciones: O(1).
+
+Donde n representa la cantidad de días y k el tamaño de la ventana.
+
+### 2. Problema del par de productos más cercano al presupuesto
+
+Se implementó la función `parMasCercano(precios, presupuesto)` para encontrar dos productos cuyo precio total sea lo más cercano posible al presupuesto sin superarlo.
+
+La solución utiliza la técnica de dos punteros:
+
+1. Se crea una copia del catálogo.
+2. Se ordenan los productos por precio de menor a mayor.
+3. El puntero izquierdo comienza en el producto más barato.
+4. El puntero derecho comienza en el producto más caro.
+5. Si la suma supera el presupuesto, se mueve el puntero derecho hacia la izquierda.
+6. Si la suma no supera el presupuesto, se guarda como posible mejor resultado y se mueve el puntero izquierdo hacia la derecha.
+
+Se utiliza una copia del catálogo para evitar modificar el orden original de los productos.
+
+#### Resultados de las pruebas
+
+| Presupuesto | Productos encontrados | Total |
+|---:|---|---:|
+| $100.000 | Filtros de papel + Origen Huila 1 kg | $97.000 |
+| $140.000 | Origen Sierra 500 g + Prensa francesa | $140.000 |
+| $40.000 | No existe combinación | null |
+
+Las tres pruebas tuvieron los resultados esperados. La función encontró una combinación exacta para $140.000 y devolvió `null` cuando no existía una combinación que cumpliera el presupuesto.
+
+#### Traza de dos punteros para el presupuesto de $100.000
+
+Primero se ordenaron los productos por precio:
+
+| Posición | Producto | Precio |
+|---:|---|---:|
+| 0 | Filtros de papel x100 | $18.000 |
+| 1 | Origen Nariño 250 g | $26.000 |
+| 2 | Taza de cerámica | $35.000 |
+| 3 | Origen Huila 500 g | $42.000 |
+| 4 | Origen Sierra 500 g | $45.000 |
+| 5 | Origen Huila 1 kg | $79.000 |
+| 6 | Prensa francesa | $95.000 |
+| 7 | Molino manual | $120.000 |
+
+Se realizaron los siguientes movimientos:
+
+| Izquierda | Derecha | Suma | Acción |
+|---|---|---:|---|
+| Filtros | Molino | $138.000 | Mover derecha |
+| Filtros | Prensa francesa | $113.000 | Mover derecha |
+| Filtros | Huila 1 kg | $97.000 | Guardar combinación y mover izquierda |
+| Nariño | Huila 1 kg | $105.000 | Mover derecha |
+| Nariño | Sierra | $71.000 | Mover izquierda |
+| Taza | Sierra | $80.000 | Mover izquierda |
+| Huila 500 g | Sierra | $87.000 | Mover izquierda |
+
+La mejor combinación encontrada fue Filtros de papel x100 y Origen Huila 1 kg, con un total de $97.000.
+
+#### Complejidad
+
+- Ordenamiento: O(n log n).
+- Búsqueda con dos punteros: O(n).
+- Complejidad total: O(n log n).
+- Memoria adicional: O(n), porque se crea una copia del catálogo.
+
+### 3. Aprendizajes del minirreto
+
+- La fuerza bruta permite resolver problemas de forma sencilla, pero puede repetir operaciones innecesarias.
+- La ventana deslizante permite reutilizar resultados anteriores y reducir el trabajo.
+- Los dos punteros permiten buscar combinaciones en una lista ordenada sin comparar todos los pares posibles.
+- Es importante ordenar una copia de los datos cuando no queremos modificar el catálogo original.
+- Las pruebas deben incluir resultados exactos, casos sin solución y conjuntos grandes de datos.
+- Las mediciones de tiempo pueden variar entre ejecuciones y dependen del equipo y de los datos utilizados.
+
+### 4. Conclusión
+
+En este minirreto se implementaron dos técnicas de optimización: ventana deslizante y dos punteros.
+
+Se compararon las soluciones optimizadas con métodos de fuerza bruta, se verificó que los resultados fueran equivalentes y se midió su rendimiento.
+
+Estas técnicas permiten resolver problemas de análisis de ventas y búsqueda de productos utilizando menos operaciones y aprovechando mejor los datos.
